@@ -32,11 +32,11 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-4 gap-3">
         {dashboardStats.map((stat, index) => (
           <div
             key={index}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-200 cursor-pointer"
+            className="bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,10%)] border-[#f2f3f7] p-6 hover:shadow-[0px_3px_5px_rgb(51,51,51,8%)] transition-shadow duration-200 cursor-pointer"
             onClick={() => handleClick(stat.label)}
           >
             <p className="text-sm font-medium text-gray-600">{stat.label}</p>
@@ -49,17 +49,17 @@ export default function Dashboard() {
       </div>
 
       {/* Map Section */}
-      <div className='grid grid-cols-2 gap-6 mt-[30px]'>
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4   h-[450px]">
-        <h2 className="text-lg font-semibold text-gray-800 mb-4">Heatmap</h2>
-        <div className="h-[380px] rounded-lg overflow-hidden ">
-          <HeatMap points={points} />
-      
+      <div className='grid grid-cols-2 gap-3 mt-[12px]'>
+        <div className="bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4 h-[450px]">
+          <h2 className="text-lg font-semibold text-gray-800 mb-4">Heatmap</h2>
+          <div className="h-[380px] rounded-lg overflow-hidden ">
+            <HeatMap points={points} />
+        
+          </div>
         </div>
-      </div>
 
 
-         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4   h-[450px]">
+         <div className="bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4 h-[450px]">
         <div className="h-[400px] rounded-lg overflow-hidden ">
           {/* <MapHeatmap points={points} /> */}
           <DataTable
@@ -86,24 +86,22 @@ export default function Dashboard() {
 
 
 
-          <div className=' grid grid-cols-2 gap-6 mt-[30px]'>
-         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4   h-[450px]">
-        <div className="h-[400px] rounded-lg overflow-hidden ">
-          {/* <MapHeatmap points={points} /> */}
-          <LineGraph />
-        </div>
-        
-      </div>
+        <div className='flex gap-3 mt-[12px]'>
+  {/* Line Graph - 70% Width */}
+  <div className="w-[30%] bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4">
+    <div className="h-[400px] rounded-lg overflow-hidden">
+      <BarGraph />
+    </div>
+  </div>
+  <div className="w-[70%] bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4">
+    <div className="h-[400px] rounded-lg overflow-hidden">
+      <LineGraph />
+    </div>
+  </div>
 
+  {/* Bar Graph - 30% Width */}
+</div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4   h-[450px]">
-        <div className="h-[400px] rounded-lg overflow-hidden ">
-          {/* <MapHeatmap points={points} /> */}
-          <BarGraph/>
-        </div>
-        
-      </div>
-      </div>
 
     </div>
   )
