@@ -2,7 +2,7 @@ import React from 'react'
 import { MoreVertical, Download, Plus, Filter as FilterIcon } from 'lucide-react'
 import { useUI } from '../context/UIContext.jsx'
 
-export default function DataTable({ title, rows, columns }) {
+export default function DataTable({ title, rows, columns,onRowClick }) {
   const { selectedRows, setSelectedRows } = useUI()
 
   const toggle = (id, checked) => {
@@ -67,7 +67,7 @@ export default function DataTable({ title, rows, columns }) {
               {rows.map((item, i) => {
                 const rowId = item.id ?? item.time ?? item.received ?? item.started ?? `row-${i}`
                 return (
-                  <tr key={rowId} className="border-b border-gray-200 hover:bg-gray-50">
+                  <tr key={rowId} className="border-b border-gray-200 hover:bg-gray-50 cursor-pointer" onClick={()=>onRowClick?.(item)}>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <input
                         type="checkbox"

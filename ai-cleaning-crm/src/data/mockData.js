@@ -1,4 +1,14 @@
 import { v4 as uuid } from 'uuid'
+
+import dayjs from 'dayjs'
+
+const zips = { CA:['92626','92704','92801'], TX:['75001','75002','75006'] }
+const latlng = {
+  '92626':[33.677,-117.907], '92704':[33.724,-117.906], '92801':[33.844,-117.953],
+  '75001':[32.958,-96.822], '75002':[33.084,-96.669], '75006':[32.968,-96.899],
+}
+
+const names = ['John Smith','Maria Garcia','Mike Chen','Ava Patel','Noah Brown','Emma Davis','Oliver Wilson']
 export const mockLeads = [
   { id: 'L001', createdAt: '2024-01-15', name: 'John Smith', contact: '***-***-1234', source: 'Google LSA', type: 'Web lead', service: 'Deep Clean', sqFt: 1200, beds: 3, baths: 2, zip: '75001', price: '$180', assignee: 'Sarah Johnson', status: 'New', lastTouch: '2h ago', age: '1d' },
   { id: 'L002', createdAt: '2024-01-14', name: 'Maria Garcia', contact: '***-***-5678', source: 'Yelp', type: 'Inbound call', service: 'Move-in/out', sqFt: 800, beds: 2, baths: 1, zip: '75002', price: '$120', assignee: 'Mike Chen', status: 'Qualified', lastTouch: '1d ago', age: '2d' },
@@ -78,5 +88,47 @@ export const calls = [
         { id: uuid(), when: '2025-08-25 09:45', dir:'Inbound', from:'WEBSITE', sentiment:'negative', disposition:'Not Interested', summary:'Price too high.', recording:'/recordings/3.mp3' },
   
 ]
+
+export function pointsFromEvents(events){
+  return events.map(e=>({ lat: e.lat, lng: e.lng, label: `${e.title} (${e.zip})` }))
+}
+
+export function makeAppointments(seedDate=dayjs()){
+  const arr = []
+  for(let i=0;i<18;i++){
+    const loc = Math.random()>.5?'CA':'TX'
+    const zip = zips[loc][Math.floor(Math.random()*zips[loc].length)]
+    const [lat,lng] = latlng[zip]
+    const start = seedDate.hour(9).minute(0).add(Math.floor(Math.random()*480),'minute')
+    const dur = [60,90,120][Math.floor(Math.random()*3)]
+    arr.push({
+      id: `evt-${101+i}`,
+      title: `${['Deep Clean','Move-out','Regular'][Math.floor(Math.random()*3)]} - ${names[Math.floor(Math.random()*names.length)]}`,
+      start: start.toISOString(),
+      end: start.add(dur,'minute').toISOString(),
+      location: loc,
+      status: ['NEW','CONFIRMED','COMPLETED','CANCELLED'][Math.floor(Math.random()*4)],
+      person: Math.random()>.5?'LEAD':'CUSTOMER',
+      zip,
+      lat, lng,
+      channel: channels[Math.floor(Math.random()*channels.length)],
+      assignees:  ['Jessica','Vicki','TeamA','TeamB'][Math.floor(Math.random()*4)] 
+    })
+  }
+  return arr
+}
+
+export function rowsFromEvents(events){
+  return events.map(e=>({
+    id: e.id,
+    when: dayjs(e.start).format('YYYY-MM-DD HH:mm'),
+    title: e.title,
+    location: e.location,
+    status: e.status,
+    channel: e.channel,
+    assignees: e.assignees
+  }))
+}
+
 
 
