@@ -32,16 +32,19 @@ export default function Dashboard() {
 
   return (
     <div>
+      <div className='border-b border-[#d3d3d3] pb-[17px] mb-[15px]' >
+        <h2 className='text-[20px] font-semibold  text-[#2c2e31]'>Welcome Baljinder</h2>
+      </div>
       <div className="grid grid-cols-4 gap-3">
         {dashboardStats.map((stat, index) => (
           <div
             key={index}
-            className="bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,10%)] border-[#f2f3f7] p-6 hover:shadow-[0px_3px_5px_rgb(51,51,51,8%)] transition-shadow duration-200 cursor-pointer"
+            className=" group bg-white rounded-xl border border-[#f2f3f7] p-6 hover:bg-[#e6effc] hover:border-[#1a6ac9] hover:shadow-[6px_9px_4px_rgb(0,0,0,11%)] transition-shadow duration-200 cursor-pointer"
             onClick={() => handleClick(stat.label)}
           >
-            <p className="text-sm font-medium text-gray-600">{stat.label}</p>
-            <p className="text-3xl font-bold text-gray-900 mt-1">{stat.value}</p>
-            <p className={`text-sm mt-1 ${stat.delta.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
+            <p className="text-[16px] font-medium text-[#2c2e31]">{stat.label}</p>
+            <p className="text-[50px] font-bold text-[#2c2e31] group-hover:text-[#1a6ac9] leading-[55px]">{stat.value}</p>
+            <p className={`text-[16px] ${stat.delta.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
               {stat.delta} vs last week
             </p>
           </div>
@@ -49,60 +52,46 @@ export default function Dashboard() {
       </div>
 
       {/* Map Section */}
-      <div className='grid grid-cols-2 gap-3 mt-[12px]'>
-        <div className="bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4 h-[450px]">
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">Heatmap</h2>
-          <div className="h-[380px] rounded-lg overflow-hidden ">
-            <HeatMap points={points} />
-        
+      <div className='my-[20px]'>
+        <div >
+            {/* <MapHeatmap points={points} /> */}
+            <DataTable
+              columns={[
+                { key: 'when', label: 'When' },
+                { key: 'dir', label: 'Direction' },
+                { key: 'from', label: 'Channel' },
+                { key: 'disposition', label: 'Disposition' },
+                { key: 'summary', label: 'Summary' },
+              ]}
+              rows={calls}
+              title="Recent activities"
+            />
+        </div>
+      </div>
+
+
+      <div className='flex gap-3 mt-[12px]'>
+        <div className='w-[33.333%]'>
+          <div className=" bg-white rounded-[6px] border border-[#d3d3d3] p-[20px]">
+            <h2 className="text-[18px] font-semibold text-[#2c2e31] leading-[28px] mb-4">Heatmap</h2>
+            <div className="h-[400px] overflow-hidden ">
+              <HeatMap points={points} />
+            </div>
           </div>
         </div>
-
-
-         <div className="bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4 h-[450px]">
-        <div className="h-[400px] rounded-lg overflow-hidden ">
-          {/* <MapHeatmap points={points} /> */}
-          <DataTable
-            columns={[
-              { key: 'when', label: 'When' },
-              { key: 'dir', label: 'Direction' },
-              { key: 'from', label: 'Channel' },
-              { key: 'disposition', label: 'Disposition' },
-              { key: 'summary', label: 'Summary' },
-            ]}
-            rows={calls}
-            title="Recent activities"
-  
-          />
+        <div className="w-[33.333%] bg-white rounded-[6px] border border-[#d3d3d3] p-[20px]">
+          <h2 className="text-[18px] font-semibold text-[#2c2e31] leading-[28px] mb-4">BarGraph</h2>
+          <div className="h-[400px] rounded-lg overflow-hidden">
+            <BarGraph />
+          </div>
+        </div>
+        <div className="w-[33.333%] bg-white rounded-[6px] border border-[#d3d3d3] p-[20px]">
+          <h2 className="text-[18px] font-semibold text-[#2c2e31] leading-[28px] mb-4">LineGraph</h2>
+          <div className="h-[400px] rounded-lg overflow-hidden">
+            <LineGraph />
+          </div>
         </div>
       </div>
-      </div>
-
-    
-      {/* <div ref={graphRef} className="bg-white rounded-xl mt-[30px] grid grid-cols-2 gap-6 ">
-      
-       
-      </div> */}
-
-
-
-        <div className='flex gap-3 mt-[12px]'>
-  {/* Line Graph - 70% Width */}
-  <div className="w-[30%] bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4">
-    <div className="h-[400px] rounded-lg overflow-hidden">
-      <BarGraph />
-    </div>
-  </div>
-  <div className="w-[70%] bg-white rounded-xl shadow-[0px_0px_3px_rgb(51,51,51,14%)] border-[#f2f3f7] p-4">
-    <div className="h-[400px] rounded-lg overflow-hidden">
-      <LineGraph />
-    </div>
-  </div>
-
-  {/* Bar Graph - 30% Width */}
-</div>
-
-
     </div>
   )
 }
